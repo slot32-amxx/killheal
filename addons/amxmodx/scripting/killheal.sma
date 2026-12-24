@@ -43,6 +43,7 @@ new g_iStartRound;
 new g_iHealth[KhlKill];
 new g_iMaxHealth;
 new g_iStreakHealth;
+new g_iStreakMax;
 new bool:g_bHud;
 new g_szHudColor[32];
 new g_szHudPosition[32];
@@ -67,7 +68,8 @@ public plugin_init()
 	bind_pcvar_num(create_cvar("khl_health_knife", "30", _, "Health for killing an enemy with a knife, also in the head, 0 for none", true, 0.0, true, 255.0), g_iHealth[KHL_KILL_KNIFE]);
 	bind_pcvar_num(create_cvar("khl_health_grenade", "15", _, "Health for killing an enemy with a grenade, 0 for none", true, 0.0, true, 255.0), g_iHealth[KHL_KILL_GRENADE]);
 	bind_pcvar_num(create_cvar("khl_max_health", "100", _, "Health is not raised above this limit. A player who already has more keeps it", true, 1.0, true, 255.0), g_iMaxHealth);
-	bind_pcvar_num(create_cvar("khl_streak", "0", _, "More health for every further kill in one life: with 2 and khl_health 5 it is 5, 7, 9 and so on. 0 to turn it off", true, 0.0, true, 100.0), g_iStreakHealth);
+	bind_pcvar_num(create_cvar("khl_streak", "0", _, "How much more health every further kill in one life gives: with 2 and khl_health 5 it is 5, 7, 9 and so on. 0 to turn it off", true, 0.0, true, 100.0), g_iStreakHealth);
+	bind_pcvar_num(create_cvar("khl_streak_max", "0", _, "The most health khl_streak can add to one kill: with 4 and the example above it is 5, 7, 9, 9 and so on. 0 for no limit", true, 0.0, true, 255.0), g_iStreakMax);
 	bind_pcvar_num(create_cvar("khl_hud", "1", _, "Show the player how much health they got, 0 for no text", true, 0.0, true, 1.0), g_bHud);
 	bind_pcvar_string(create_cvar("khl_hud_color", DEFAULT_COLOR, _, "Color of the text: red green blue, each from 0 to 255"), g_szHudColor, charsmax(g_szHudColor));
 	bind_pcvar_string(create_cvar("khl_hud_position", DEFAULT_POSITION, _, "Place of the text: from the left and from the top, each from 0.0 to 1.0, or -1.0 for the center"), g_szHudPosition, charsmax(g_szHudPosition));
@@ -151,8 +153,15 @@ public OnPlayerKilled(const iVictim, const iKiller, const iInflictor)
 		return;
 	}
 
+	new iMore = (iStreak - 1) * g_iStreakHealth;
+
+	if (g_iStreakMax)
+	{
+		iMore = min(iMore, g_iStreakMax);
+	}
+
 	new Float:flHealth = Float:get_entvar(iKiller, var_health);
-	new Float:flNewHealth = floatmin(flHealth + float(g_iHealth[iKill] + (iStreak - 1) * g_iStreakHealth), float(g_iMaxHealth));
+	new Float:flNewHealth = floatmin(flHealth + float(g_iHealth[iKill] + iMore), float(g_iMaxHealth));
 
 	if (flNewHealth <= flHealth)
 	{

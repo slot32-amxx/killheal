@@ -12,6 +12,7 @@ new const AMOUNTS[] = { 0, 5, 255 };
 new const LIMITS[] = { 1, 100, 255 };
 new const Float:HEALTH[] = { 1.0, 50.0, 98.0, 99.5, 100.0, 150.0, 255.0 };
 new const STREAK_HEALTH[] = { 0, 2, 100 };
+new const STREAK_LIMITS[] = { 0, 3, 255 }; // the third kill with 2 would add 4
 new const STREAKS[] = { 1, 3 };
 new const KIND_CVARS[KhlKill][] = { "khl_health", "khl_health_head", "khl_health_knife", "khl_health_grenade" };
 
@@ -60,7 +61,7 @@ public TestStart()
 // Who gets health, when and how much
 public TestAmounts()
 {
-	new iTotal = sizeof(ACCESS) * sizeof(START_ROUNDS) * 2 * _:KhlKill * sizeof(AMOUNTS) * sizeof(LIMITS) * sizeof(HEALTH) * sizeof(STREAK_HEALTH) * sizeof(STREAKS);
+	new iTotal = sizeof(ACCESS) * sizeof(START_ROUNDS) * 2 * _:KhlKill * sizeof(AMOUNTS) * sizeof(LIMITS) * sizeof(HEALTH) * sizeof(STREAK_HEALTH) * sizeof(STREAK_LIMITS) * sizeof(STREAKS);
 
 	for (new i = 0; i < PER_FRAME && g_iCase < iTotal; i++)
 	{
@@ -73,7 +74,7 @@ public TestAmounts()
 		return;
 	}
 
-	Check(!g_iWrong, "%d combinations of access, round, kind of kill, amount, limit, health and streak (%d wrong)", iTotal, g_iWrong);
+	Check(!g_iWrong, "%d combinations of access, round, kind of kill, amount, limit, health, streak and its limit (%d wrong)", iTotal, g_iWrong);
 	write_file(RESULTS, "DONE");
 	server_cmd("quit");
 }
@@ -83,11 +84,13 @@ TestAmount(iCase)
 	new iAccess = Next(iCase, sizeof(ACCESS)), iStart = START_ROUNDS[Next(iCase, sizeof(START_ROUNDS))], iRound = Next(iCase, 2) + 1;
 	new KhlKill:iKill = KhlKill:Next(iCase, _:KhlKill), iAmount = AMOUNTS[Next(iCase, sizeof(AMOUNTS))], iLimit = LIMITS[Next(iCase, sizeof(LIMITS))];
 	new Float:flHealth = HEALTH[Next(iCase, sizeof(HEALTH))], iMore = STREAK_HEALTH[Next(iCase, sizeof(STREAK_HEALTH))], iStreak = STREAKS[Next(iCase, sizeof(STREAKS))];
+	new iMoreLimit = STREAK_LIMITS[Next(iCase, sizeof(STREAK_LIMITS))];
 
 	set_cvar_string("khl_access", ACCESS[iAccess]);
 	set_cvar_num("khl_start_round", iStart);
 	set_cvar_num("khl_max_health", iLimit);
 	set_cvar_num("khl_streak", iMore);
+	set_cvar_num("khl_streak_max", iMoreLimit);
 	set_member_game(m_iTotalRoundsPlayed, iRound - 1);
 
 	// The other kinds have an amount that no combination gives
@@ -101,7 +104,14 @@ TestAmount(iCase)
 
 	if (iAccess != 1 && iRound >= iStart && iAmount && flHealth < iLimit)
 	{
-		flExpected = floatmin(flHealth + iAmount + iMore * (iStreak - 1), float(iLimit));
+		new iAdded = iMore * (iStreak - 1);
+
+		if (iMoreLimit && iAdded > iMoreLimit)
+		{
+			iAdded = iMoreLimit;
+		}
+
+		flExpected = floatmin(flHealth + iAmount + iAdded, float(iLimit));
 	}
 
 	new iExpected = floatround(flExpected, floatround_floor) - floatround(flHealth, floatround_floor);
@@ -127,8 +137,8 @@ TestAmount(iCase)
 
 	if (!bRight && ++g_iWrong <= 5)
 	{
-		Check(false, "access ^"%s^", start %d in round %d, %s %d, limit %d, health %.1f, streak %d with %d: %.1f instead of %.1f, %d texts", ACCESS[iAccess], iStart, iRound, KIND_CVARS[iKill], iAmount, iLimit, flHealth,
-			iMore, iStreak, flResult, flExpected, g_eTexts[g_iPlayer][Text_Count]);
+		Check(false, "access ^"%s^", start %d in round %d, %s %d, limit %d, health %.1f, streak %d with %d up to %d: %.1f instead of %.1f, %d texts", ACCESS[iAccess], iStart, iRound, KIND_CVARS[iKill], iAmount, iLimit, flHealth,
+			iStreak, iMore, iMoreLimit, flResult, flExpected, g_eTexts[g_iPlayer][Text_Count]);
 	}
 }
 

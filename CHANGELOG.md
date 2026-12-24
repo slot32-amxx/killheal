@@ -2,6 +2,12 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
+## Unreleased
+
+### Added
+
+- `khl_streak_max`: the most health that `khl_streak` can add to one kill, no limit by default. An existing config does not get it by itself, add the line by hand.
+
 ## 1.0.0 - 2026-12-24
 
 First release.

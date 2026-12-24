@@ -189,6 +189,12 @@ TestStreak()
 	rg_remove_entity(iBomb);
 	rg_round_respawn(g_iKiller);
 	Check(Kill(g_iKiller, g_iEnemy) == 5, "a death from the bomb ends the streak");
+
+	set_cvar_num("khl_streak_max", 3);
+	Check(Kill(g_iKiller, g_iEnemy) == 7 && Kill(g_iKiller, g_iEnemy) == 8 && Kill(g_iKiller, g_iEnemy) == 8, "khl_streak_max 3: the streak adds 2, then 3 and no more");
+	Check(Kill(g_iKiller, g_iEnemy, KHL_KILL_HEAD) == 13, "it limits what the streak adds, not the whole amount");
+	set_cvar_num("khl_streak_max", 0);
+	Check(Kill(g_iKiller, g_iEnemy) == 15 && g_ePost[Healed_Streak] == 6, "khl_streak_max 0: no limit, the kills above it were counted");
 	set_cvar_num("khl_streak", 0);
 }
 
