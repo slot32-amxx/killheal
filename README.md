@@ -16,6 +16,12 @@ AMX Mod X plugin for Counter-Strike 1.6 that gives players health for killing en
 - Can be limited to players with certain flags and to later rounds
 - More health for several kills in one life, off by default
 
+## Screenshots
+
+| A shot in the head | A knife |
+| --- | --- |
+| ![Green text +10HP above the crosshair after a kill](.github/images/head.png) | ![Green text +30HP after a kill with a knife](.github/images/knife.png) |
+
 ## Requirements
 
 A server on Linux or Windows with:
