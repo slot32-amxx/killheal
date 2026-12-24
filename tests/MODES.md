@@ -21,6 +21,7 @@ Where the plugin has to work and how it is checked. "Bots" means the tests that 
 | Flag lost or got during the game | Yes | Counts from the next kill | Bots |
 | New player in the slot of another one | Yes | Does not inherit the streak | Bots |
 | Change of the map | Yes | Everything starts again, nothing is saved | Bots, five maps in a row |
+| Config of version 1.0.0 | Yes | `khl_access "t"` stays in it and limits the health to this flag | Bots, `cs_assault` |
 | Full server | Yes | The last slot works too | Bots, 32 players |
 | Empty server | Nothing to do | There is nobody to kill | |
 | Bots, HLTV | Bots | A bot gets health by the same rules, but no text. HLTV never kills | Bots |
@@ -33,5 +34,5 @@ Settings that take part in one decision are checked in every combination by `kil
 
 | Decision | Settings and states | What wins |
 | --- | --- | --- |
-| Who gets health and how much | `khl_access`, `khl_start_round` and the round, the kind of kill and its amount, `khl_max_health`, `khl_streak`, the health of the player and their kills in this life | No access or too early a round: nothing. `0` for this kind of kill: nothing, also with a streak. Then the amount with the streak. `khl_max_health` limits what is added and takes nothing away |
+| Who gets health and how much | `khl_access` and the flags of the player, `khl_start_round` and the round, the kind of kill and its amount, `khl_max_health`, `khl_streak`, the health of the player and their kills in this life | Empty `khl_access`: everyone. No access or too early a round: nothing. `0` for this kind of kill: nothing, also with a streak. Then the amount with the streak. `khl_max_health` limits what is added and takes nothing away |
 | Look of the text | `khl_hud`, `khl_hud_color`, `khl_hud_position`, `khl_hud_time` | `khl_hud 0`: no text, the health is given. A wrong color or place is replaced with the default one, the other settings stay |

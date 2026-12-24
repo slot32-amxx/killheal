@@ -54,7 +54,7 @@ The plugin creates `addons/amxmodx/configs/plugins/killheal.cfg` on the first st
 
 | Cvar | Default | Description |
 | --- | --- | --- |
-| `khl_access` | `t` | Flags from `users.ini` that allow to get health. With several flags any of them is enough. Empty or `0` for everyone |
+| `khl_access` | | Flags from `users.ini` that allow to get health, for example `t`. With several flags any of them is enough. Empty or `0` for everyone |
 | `khl_start_round` | `1` | Round from which players get health, `1` for always |
 | `khl_health` | `5` | Health for killing an enemy, up to 255, `0` for none |
 | `khl_health_head` | `10` | Health for a shot in the head, `0` for none |
@@ -71,7 +71,7 @@ An existing config is never overwritten. To get cvars added by a newer version, 
 
 ### Who gets health
 
-- The killer has to be alive and to have a flag from `khl_access` at the moment of the kill. Bots follow the same rules as players.
+- The killer has to be alive at the moment of the kill. If `khl_access` is set, they also need one of its flags. Bots follow the same rules as players: without `khl_access` they get health too.
 - There is nothing for killing a teammate, for a suicide, for the victims of the bomb and for a grenade that kills after the death of its owner. With `mp_freeforall 1` teammates count as enemies.
 - With `khl_start_round 3` the first two rounds give nothing. The game counts the rounds, and the count starts again after `sv_restart`. On a server without new rounds, for example with respawns, leave `1`: any other value would turn the plugin off for the whole map.
 

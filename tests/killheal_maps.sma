@@ -3,6 +3,7 @@
 
 #pragma semicolon 1
 
+new const CONFIG[] = "addons/amxmodx/configs/plugins/killheal.cfg";
 new const MAPS[][] = { "cs_office", "as_oilrig", "boot_camp" };
 
 new g_iMap = -1;
@@ -131,6 +132,11 @@ TestFullServer()
 	}
 
 	Check(iLast == MaxClients && Kill(iLast, g_iEnemy) == 5 && IsText(iLast, "+5HP"), "the last slot of a full server gets health");
+
+	// What matters in a config of version 1.0.0
+	delete_file(CONFIG);
+	write_file(CONFIG, "khl_access ^"t^"");
+	write_file(CONFIG, "khl_health ^"7^"");
 
 	// Goes on in killheal_settings.sma
 	server_cmd("changelevel cs_assault");
