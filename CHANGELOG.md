@@ -2,6 +2,17 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
+## Unreleased
+
+### Upgrading
+
+- An existing `configs/plugins/killheal.cfg` is not changed. It still has `khl_access "t"`, so only players with this flag get health. To give it to everyone, write `khl_access ""` there and change the map.
+- If you have deleted the line `khl_access` from the config, everyone gets health after the update. To keep the limit, add `khl_access "t"`.
+
+### Changed
+
+- Everyone gets health by default, bots too: `khl_access` is empty.
+
 ## 1.0.0 - 2026-12-24
 
 First release.

@@ -60,7 +60,7 @@ public plugin_init()
 
 	// Nothing is printed to the chat, so there is no cvar for a tag
 	s32_init();
-	bind_pcvar_string(create_cvar("khl_access", "t", _, "Flags from users.ini that allow to get health, any of them is enough. Empty or 0 for everyone"), g_szAccess, charsmax(g_szAccess));
+	bind_pcvar_string(create_cvar("khl_access", "", _, "Flags from users.ini that allow to get health, any of them is enough. Empty or 0 for everyone"), g_szAccess, charsmax(g_szAccess));
 	bind_pcvar_num(create_cvar("khl_start_round", "1", _, "Round from which players get health, 1 for always. The count starts again after sv_restart", true, 1.0), g_iStartRound);
 	bind_pcvar_num(create_cvar("khl_health", "5", _, "Health for killing an enemy, 0 for none", true, 0.0, true, 255.0), g_iHealth[KHL_KILL_NORMAL]);
 	bind_pcvar_num(create_cvar("khl_health_head", "10", _, "Health for killing an enemy with a shot in the head, 0 for none", true, 0.0, true, 255.0), g_iHealth[KHL_KILL_HEAD]);

@@ -6,7 +6,8 @@
 
 const PER_FRAME = 1500;
 
-new const ACCESS[][] = { "t", "m", "", "0" }; // the player has the first flag, not the second one
+new const ACCESS[][] = { "", "0", "t", "mt" };
+new const FLAGS[][] = { "z", "t" }; // without flags and with one that the last two let in
 new const START_ROUNDS[] = { 1, 2, 3 };
 new const AMOUNTS[] = { 0, 5, 255 };
 new const LIMITS[] = { 1, 100, 255 };
@@ -51,16 +52,30 @@ public TestStart()
 {
 	g_iPlayer = CreatePlayer("Player", TEAM_CT);
 	g_iEnemy = CreatePlayer("Enemy", TEAM_TERRORIST);
+	TestOldConfig();
 	TakeKnife(g_iPlayer);
 	TakeGun(g_iPlayer);
 	TestLook();
 	TestAmounts();
 }
 
+// killheal_maps.sma has left a config of version 1.0.0 for this map
+TestOldConfig()
+{
+	new iFlagged = CreatePlayer("Flagged", TEAM_CT, "t");
+	Check(Kill(g_iPlayer, g_iEnemy) == 0, "an old config with khl_access t: still nothing without the flag");
+	Check(Kill(iFlagged, g_iEnemy) == 7, "an old config with khl_access t: health with the flag");
+	server_cmd("kick #%d", get_user_userid(iFlagged));
+
+	set_cvar_string("khl_access", "");
+	set_cvar_num("khl_health", 5);
+	rg_round_respawn(g_iEnemy);
+}
+
 // Who gets health, when and how much
 public TestAmounts()
 {
-	new iTotal = sizeof(ACCESS) * sizeof(START_ROUNDS) * 2 * _:KhlKill * sizeof(AMOUNTS) * sizeof(LIMITS) * sizeof(HEALTH) * sizeof(STREAK_HEALTH) * sizeof(STREAKS);
+	new iTotal = sizeof(ACCESS) * sizeof(FLAGS) * sizeof(START_ROUNDS) * 2 * _:KhlKill * sizeof(AMOUNTS) * sizeof(LIMITS) * sizeof(HEALTH) * sizeof(STREAK_HEALTH) * sizeof(STREAKS);
 
 	for (new i = 0; i < PER_FRAME && g_iCase < iTotal; i++)
 	{
@@ -73,18 +88,20 @@ public TestAmounts()
 		return;
 	}
 
-	Check(!g_iWrong, "%d combinations of access, round, kind of kill, amount, limit, health and streak (%d wrong)", iTotal, g_iWrong);
+	Check(!g_iWrong, "%d combinations of access, flags, round, kind of kill, amount, limit, health and streak (%d wrong)", iTotal, g_iWrong);
 	write_file(RESULTS, "DONE");
 	server_cmd("quit");
 }
 
 TestAmount(iCase)
 {
-	new iAccess = Next(iCase, sizeof(ACCESS)), iStart = START_ROUNDS[Next(iCase, sizeof(START_ROUNDS))], iRound = Next(iCase, 2) + 1;
+	new iAccess = Next(iCase, sizeof(ACCESS)), iFlags = Next(iCase, sizeof(FLAGS)), iStart = START_ROUNDS[Next(iCase, sizeof(START_ROUNDS))], iRound = Next(iCase, 2) + 1;
 	new KhlKill:iKill = KhlKill:Next(iCase, _:KhlKill), iAmount = AMOUNTS[Next(iCase, sizeof(AMOUNTS))], iLimit = LIMITS[Next(iCase, sizeof(LIMITS))];
 	new Float:flHealth = HEALTH[Next(iCase, sizeof(HEALTH))], iMore = STREAK_HEALTH[Next(iCase, sizeof(STREAK_HEALTH))], iStreak = STREAKS[Next(iCase, sizeof(STREAKS))];
 
 	set_cvar_string("khl_access", ACCESS[iAccess]);
+	remove_user_flags(g_iPlayer);
+	set_user_flags(g_iPlayer, read_flags(FLAGS[iFlags]));
 	set_cvar_num("khl_start_round", iStart);
 	set_cvar_num("khl_max_health", iLimit);
 	set_cvar_num("khl_streak", iMore);
@@ -96,10 +113,10 @@ TestAmount(iCase)
 		set_cvar_num(KIND_CVARS[i], i == iKill ? iAmount : 77);
 	}
 
-	// What the README promises
-	new Float:flExpected = flHealth;
+	// What the README promises: everyone if there are no flags in the setting, otherwise any of them is enough
+	new Float:flExpected = flHealth, bool:bAccess = iAccess < 2 || iFlags == 1;
 
-	if (iAccess != 1 && iRound >= iStart && iAmount && flHealth < iLimit)
+	if (bAccess && iRound >= iStart && iAmount && flHealth < iLimit)
 	{
 		flExpected = floatmin(flHealth + iAmount + iMore * (iStreak - 1), float(iLimit));
 	}
@@ -127,7 +144,7 @@ TestAmount(iCase)
 
 	if (!bRight && ++g_iWrong <= 5)
 	{
-		Check(false, "access ^"%s^", start %d in round %d, %s %d, limit %d, health %.1f, streak %d with %d: %.1f instead of %.1f, %d texts", ACCESS[iAccess], iStart, iRound, KIND_CVARS[iKill], iAmount, iLimit, flHealth,
+		Check(false, "access ^"%s^", flags ^"%s^", start %d in round %d, %s %d, limit %d, health %.1f, streak %d with %d: %.1f instead of %.1f, %d texts", ACCESS[iAccess], FLAGS[iFlags], iStart, iRound, KIND_CVARS[iKill], iAmount, iLimit, flHealth,
 			iMore, iStreak, flResult, flExpected, g_eTexts[g_iPlayer][Text_Count]);
 	}
 }

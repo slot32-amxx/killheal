@@ -5,7 +5,7 @@
 
 new const CONFIG[] = "addons/amxmodx/configs/plugins/killheal.cfg";
 
-new g_iKiller, g_iMate, g_iEnemy, g_iNoAccess, g_iBot;
+new g_iKiller, g_iMate, g_iEnemy, g_iFlagged, g_iBot;
 new bool:g_bActive;
 
 public plugin_init()
@@ -35,17 +35,19 @@ public OnConfigsExecuted()
 
 public TestDefaults()
 {
+	new szAccess[32];
+	get_cvar_string("khl_access", szAccess, charsmax(szAccess));
 	Check(bool:file_exists(CONFIG), "the config is created");
+	Check(!szAccess[0], "everyone has access by default (%s)", szAccess);
 	Check(bool:LibraryExists(KHL_LIBRARY, LibType_Library), "other plugins can find the library");
 
 	g_iKiller = CreatePlayer("Killer", TEAM_CT);
 	g_iMate = CreatePlayer("Mate", TEAM_CT);
 	g_iEnemy = CreatePlayer("Enemy", TEAM_TERRORIST);
-	g_iNoAccess = CreatePlayer("NoAccess", TEAM_CT, "b");
+	g_iFlagged = CreatePlayer("Flagged", TEAM_CT, "t");
 	g_iBot = CreateBot("Bot", TEAM_CT);
-	set_user_flags(g_iBot, read_flags("t"));
 
-	Check(Kill(g_iKiller, g_iEnemy) == 5 && IsText(g_iKiller, "+5HP"), "a kill gives 5 health and shows it");
+	Check(Kill(g_iKiller, g_iEnemy) == 5 && IsText(g_iKiller, "+5HP"), "a kill gives 5 health to a player without flags and shows it");
 	Check(IsNear(g_eTexts[g_iKiller][Text_X], -1.0) && IsNear(g_eTexts[g_iKiller][Text_Y], 0.15) && IsNear(g_eTexts[g_iKiller][Text_Hold], 1.0), "in the center, above the crosshair, for a second");
 	Check(IsColor(g_iKiller, 0, 255, 0), "the text is green");
 	Check(!g_eTexts[g_iEnemy][Text_Count] && !g_eTexts[g_iMate][Text_Count], "nobody else sees it");
@@ -82,21 +84,24 @@ public TestAccess()
 {
 	Check(Kill(g_iKiller, g_iEnemy, KHL_KILL_HEAD, 95.0) == 5 && IsText(g_iKiller, "+5HP"), "the text shows what has been added, not the setting");
 
-	Check(Kill(g_iNoAccess, g_iEnemy) == 0 && !g_iPre && !g_eTexts[g_iNoAccess][Text_Count], "nothing without the flag");
-	set_cvar_string("khl_access", "0");
-	Check(Kill(g_iNoAccess, g_iEnemy) == 5, "khl_access 0 is for everyone");
-	set_cvar_string("khl_access", "");
-	Check(Kill(g_iNoAccess, g_iEnemy) == 5, "an empty khl_access is for everyone");
-	set_cvar_string("khl_access", "t");
-	remove_user_flags(g_iKiller);
-	Check(Kill(g_iKiller, g_iEnemy) == 0, "a player who has lost the flag gets nothing");
-	set_user_flags(g_iKiller, read_flags("t"));
-	Check(Kill(g_iKiller, g_iEnemy) == 5, "a player who has got it back gets health at once");
-
 	MakeFake(g_iBot);
-	Check(Kill(g_iBot, g_iEnemy) == 5 && g_iPost == 1 && !g_eTexts[g_iBot][Text_Count], "a bot with the flag gets health, nothing is sent to it");
-	remove_user_flags(g_iBot);
-	Check(Kill(g_iBot, g_iEnemy) == 0, "a bot without the flag gets nothing");
+	Check(Kill(g_iBot, g_iEnemy) == 5 && g_iPost == 1 && !g_eTexts[g_iBot][Text_Count], "a bot without flags gets health, nothing is sent to it");
+
+	set_cvar_string("khl_access", "t");
+	Check(Kill(g_iKiller, g_iEnemy) == 0 && !g_iPre && !g_eTexts[g_iKiller][Text_Count], "khl_access t: nothing without the flag");
+	Check(Kill(g_iFlagged, g_iEnemy) == 5, "khl_access t: a player with the flag gets health");
+	remove_user_flags(g_iFlagged);
+	Check(Kill(g_iFlagged, g_iEnemy) == 0, "a player who has lost the flag gets nothing");
+	set_user_flags(g_iFlagged, read_flags("t"));
+	Check(Kill(g_iFlagged, g_iEnemy) == 5, "a player who has got it back gets health at once");
+	MakeFake(g_iBot);
+	Check(Kill(g_iBot, g_iEnemy) == 0, "khl_access t: a bot without the flag gets nothing");
+	set_user_flags(g_iBot, read_flags("t"));
+	Check(Kill(g_iBot, g_iEnemy) == 5, "khl_access t: a bot with the flag gets health");
+	set_cvar_string("khl_access", "0");
+	Check(Kill(g_iKiller, g_iEnemy) == 5, "khl_access 0 is for everyone");
+	set_cvar_string("khl_access", "");
+	Check(Kill(g_iKiller, g_iEnemy) == 5, "an empty khl_access is for everyone");
 
 	Check(Kill(g_iKiller, g_iMate) == 0 && !g_iPre, "nothing for a teammate");
 	set_cvar_num("mp_freeforall", 1);
@@ -171,9 +176,9 @@ TestStreak()
 	Check(Kill(g_iKiller, g_iEnemy) == 13, "a teammate does not count");
 	Check(Kill(g_iKiller, g_iEnemy, KHL_KILL_HEAD) == 20 && Kill(g_iKiller, g_iEnemy, _, 90.0) == 10, "it is added to every kind of kill and stays under the limit");
 
-	remove_user_flags(g_iKiller);
+	set_cvar_string("khl_access", "t");
 	Kill(g_iKiller, g_iEnemy);
-	set_user_flags(g_iKiller, read_flags("t"));
+	set_cvar_string("khl_access", "");
 	Check(Kill(g_iKiller, g_iEnemy) == 21, "kills without the flag count too");
 
 	Kill(g_iEnemy, g_iKiller);
