@@ -61,7 +61,8 @@ The plugin creates `addons/amxmodx/configs/plugins/killheal.cfg` on the first st
 | `khl_health_knife` | `30` | Health for a kill with a knife, also in the head, `0` for none |
 | `khl_health_grenade` | `15` | Health for a kill with a grenade, `0` for none |
 | `khl_max_health` | `100` | Health is not raised above this limit, from 1 to 255 |
-| `khl_streak` | `0` | More health for every further kill in one life, up to 100. `0` turns it off |
+| `khl_streak` | `0` | How much more health every further kill in one life gives. With `2` ordinary kills give 5, 7, 9 and so on. A number from 1 to 100, `0` turns it off |
+| `khl_streak_max` | `0` | The most health a streak can add to one kill, from 1 to 255. `0` for no limit |
 | `khl_hud` | `1` | Show the player how much health they got, `0` for no text |
 | `khl_hud_color` | `0 255 0` | Color of the text: red, green and blue from 0 to 255 |
 | `khl_hud_position` | `-1.0 0.15` | Place of the text: from the left and from the top, each from `0.0` to `1.0`, or `-1.0` for the center |
@@ -79,7 +80,8 @@ An existing config is never overwritten. To get cvars added by a newer version, 
 
 - With `0` a kind of kill gives nothing, whatever the other settings are.
 - With `khl_streak 2` ordinary kills give 5, 7, 9 and so on. The streak ends with the death of the player, when they leave and after `sv_restart`. It goes on in the next round. Kills that gave no health count too.
-- What does not fit under `khl_max_health` is lost: a player with 95 health gets 5 for a shot in the head.
+- `khl_streak_max` stops this growth. With `khl_streak 2` and `khl_streak_max 10` ordinary kills give 5, 7, 9, 11, 13, 15 and then always 15, shots in the head 10, 12 and so on up to 20.
+- What does not fit under `khl_max_health` is lost, with a streak too: a player with 95 health gets 5 for a shot in the head.
 
 ### The text
 

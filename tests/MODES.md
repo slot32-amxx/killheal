@@ -34,5 +34,5 @@ Settings that take part in one decision are checked in every combination by `kil
 
 | Decision | Settings and states | What wins |
 | --- | --- | --- |
-| Who gets health and how much | `khl_access` and the flags of the player, `khl_start_round` and the round, the kind of kill and its amount, `khl_max_health`, `khl_streak`, the health of the player and their kills in this life | Empty `khl_access`: everyone. No access or too early a round: nothing. `0` for this kind of kill: nothing, also with a streak. Then the amount with the streak. `khl_max_health` limits what is added and takes nothing away |
+| Who gets health and how much | `khl_access` and the flags of the player, `khl_start_round` and the round, the kind of kill and its amount, `khl_max_health`, `khl_streak`, `khl_streak_max`, the health of the player and their kills in this life | Empty `khl_access`: everyone. No access or too early a round: nothing. `0` for this kind of kill: nothing, also with a streak. Then the amount with the streak, of which `khl_streak_max` limits only what the streak adds. `khl_max_health` limits what is added and takes nothing away |
 | Look of the text | `khl_hud`, `khl_hud_color`, `khl_hud_position`, `khl_hud_time` | `khl_hud 0`: no text, the health is given. A wrong color or place is replaced with the default one, the other settings stay |
