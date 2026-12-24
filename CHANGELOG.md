@@ -4,9 +4,18 @@ Versions follow [semantic versioning](https://semver.org).
 
 ## Unreleased
 
+### Upgrading
+
+- An existing `configs/plugins/killheal.cfg` is not changed. It still has `khl_access "t"`, so only players with this flag get health. To give it to everyone, write `khl_access ""` there and change the map.
+- If you have deleted the line `khl_access` from the config, everyone gets health after the update. To keep the limit, add `khl_access "t"`.
+
 ### Added
 
 - `khl_streak_max`: the most health that `khl_streak` can add to one kill, no limit by default. An existing config does not get it by itself, add the line by hand.
+
+### Changed
+
+- Everyone gets health by default, bots too: `khl_access` is empty.
 
 ## 1.0.0 - 2026-12-24
 
