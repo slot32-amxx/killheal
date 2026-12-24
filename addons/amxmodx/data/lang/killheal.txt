@@ -1,0 +1,74 @@
+[en]
+KHL_HEALTH_ADDED = +%dHP
+
+[de]
+KHL_HEALTH_ADDED = +%dHP
+
+[sr]
+KHL_HEALTH_ADDED = +%dHP
+
+[tr]
+KHL_HEALTH_ADDED = +%dHP
+
+[fr]
+KHL_HEALTH_ADDED = +%dHP
+
+[sv]
+KHL_HEALTH_ADDED = +%dHP
+
+[da]
+KHL_HEALTH_ADDED = +%dHP
+
+[pl]
+KHL_HEALTH_ADDED = +%dHP
+
+[nl]
+KHL_HEALTH_ADDED = +%dHP
+
+[es]
+KHL_HEALTH_ADDED = +%dHP
+
+[bp]
+KHL_HEALTH_ADDED = +%dHP
+
+[cz]
+KHL_HEALTH_ADDED = +%dHP
+
+[fi]
+KHL_HEALTH_ADDED = +%dHP
+
+[bg]
+KHL_HEALTH_ADDED = +%dHP
+
+[ro]
+KHL_HEALTH_ADDED = +%dHP
+
+[hu]
+KHL_HEALTH_ADDED = +%dHP
+
+[lt]
+KHL_HEALTH_ADDED = +%dHP
+
+[sk]
+KHL_HEALTH_ADDED = +%dHP
+
+[mk]
+KHL_HEALTH_ADDED = +%dHP
+
+[hr]
+KHL_HEALTH_ADDED = +%dHP
+
+[bs]
+KHL_HEALTH_ADDED = +%dHP
+
+[ru]
+KHL_HEALTH_ADDED = +%dHP
+
+[cn]
+KHL_HEALTH_ADDED = +%dHP
+
+[al]
+KHL_HEALTH_ADDED = +%dHP
+
+[pt]
+KHL_HEALTH_ADDED = +%dHP
