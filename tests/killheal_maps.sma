@@ -117,6 +117,8 @@ public TestRestart()
 	rg_round_respawn(g_iEnemy);
 	set_cvar_num("khl_start_round", 1);
 	Check(Kill(g_iKiller, g_iEnemy) == 7, "sv_restart has ended the streak");
+	rg_round_respawn(g_iEnemy);
+	Check(bool:get_member(g_iKiller, m_bIsVIP) && Kill(g_iEnemy, g_iKiller) == 5, "killing the VIP is an ordinary kill");
 	set_cvar_num("khl_streak", 0);
 	server_cmd("changelevel boot_camp");
 }
