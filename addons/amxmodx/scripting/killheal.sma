@@ -16,7 +16,7 @@
 #endif
 
 new const PLUGIN_NAME[] = "KillHeal";
-new const PLUGIN_VERSION[] = "1.1.0";
+new const PLUGIN_VERSION[] = "1.2.0";
 new const PLUGIN_AUTHOR[] = "belomaxorka";
 
 new const DEFAULT_COLOR[] = "0 255 0";
