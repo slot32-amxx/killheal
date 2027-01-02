@@ -2,7 +2,7 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
-## Unreleased
+## 1.1.0 - 2027-01-02
 
 ### Upgrading
 
@@ -16,6 +16,10 @@ Versions follow [semantic versioning](https://semver.org).
 ### Changed
 
 - Everyone gets health by default, bots too: `khl_access` is empty.
+
+### Fixed
+
+- A setting on the first line of `configs/slot32.ini` works when Notepad has saved the file as UTF-8 with BOM.
 
 ## 1.0.0 - 2026-12-24
 
