@@ -11,8 +11,8 @@
 
 #pragma semicolon 1
 
-#if S32_VERSION < 10400
-	#error This plugin needs slot32.inc 1.4.0 or newer
+#if S32_VERSION < 10500
+	#error This plugin needs slot32.inc 1.5.0 or newer
 #endif
 
 new const PLUGIN_NAME[] = "KillHeal";
@@ -57,7 +57,7 @@ public plugin_natives()
 public plugin_init()
 {
 	register_plugin(PLUGIN_NAME, PLUGIN_VERSION, PLUGIN_AUTHOR);
-	register_dictionary("killheal.txt");
+	s32_register_dictionary("killheal.txt");
 
 	// Nothing is printed to the chat, so there is no cvar for a tag
 	s32_init();
