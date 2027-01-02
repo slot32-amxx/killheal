@@ -123,6 +123,8 @@ public khl_heal_pre(const id, const iVictim, const KhlKill:iKill, const iHealth,
 
 All messages are in `addons/amxmodx/data/lang/killheal.txt`. Corrections and new languages are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md#translations).
 
+To change a text or add a language only on your server, write it to the new file `killheal_custom.txt` next to it. An update replaces `killheal.txt`, but never your file. The format is [described on the website](https://slot32-amxx.github.io/settings/).
+
 ## Building
 
 Builds, tests and releases are automated, see [CONTRIBUTING.md](CONTRIBUTING.md).
